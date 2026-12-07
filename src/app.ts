@@ -4,6 +4,7 @@ import bodyParser from 'body-parser'; // to read body of http post / put request
 import swaggerJSDoc from 'swagger-jsdoc';
 import swaggerUi from 'swagger-ui-express';
 import mongoose from 'mongoose';
+import cors from "cors";
 
 // local file imports
 import spices from './controllers/spiceController.js';
@@ -19,6 +20,15 @@ const db: string = process.env.DB || "";
 mongoose.connect(db, {})
     .then((res) => console.log("Connected to MongoDB"))
     .catch((err) => console.log(err));
+
+
+// cors config - allow our react client to make api calls
+app.use(cors({
+    origin: process.env.CLIENT_DOMAIN || "http://localhost:3000",
+    methods: "GET,POST,PUT,DELETE,HEAD,OPTIONS",
+    allowedHeaders: "Content-Type"
+}));
+
 
 // swagger setup
 const swaggerSpec = {
