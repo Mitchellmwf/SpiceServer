@@ -7,7 +7,26 @@ interface ISpice{
     colour: string,
     texture: string,
     capsaicin: boolean,
+    products: IProduct[]
 }
+
+interface IProduct {
+    name: string,
+    price: number,
+    quantity: String,
+}
+
+const productSchema: Schema = new Schema({
+    name: {
+        type: String, required: true
+    },
+    price: {
+        type: Number, required: true
+    },
+    quantity: {
+        type: String, required: true
+    }
+});
 
 // define schema
 const spiceSchema: Schema = new Schema({
@@ -28,8 +47,10 @@ const spiceSchema: Schema = new Schema({
     },
     capsaicin: { 
         type: Boolean, required: true
-    }
+    },
+    products: [productSchema]
 });
+
 
 const Spice = mongoose.model<ISpice>("Spice", spiceSchema);
 export default Spice;

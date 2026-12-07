@@ -1,4 +1,15 @@
 import mongoose, { Schema } from "mongoose";
+const productSchema = new Schema({
+    name: {
+        type: String, required: true
+    },
+    price: {
+        type: Number, required: true
+    },
+    quantity: {
+        type: String, required: true
+    }
+});
 // define schema
 const spiceSchema = new Schema({
     name: {
@@ -18,7 +29,8 @@ const spiceSchema = new Schema({
     },
     capsaicin: {
         type: Boolean, required: true
-    }
+    },
+    products: [productSchema]
 });
 const Spice = mongoose.model("Spice", spiceSchema);
 export default Spice;

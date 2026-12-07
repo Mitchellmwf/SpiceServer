@@ -29,7 +29,7 @@ const swaggerSpec = {
             version: '1.0.0'
         }
     },
-    apis: ['./dist/*.js'] 
+    apis: ['./dist/controllers/*.js'] 
 };
 
 // Create document from specs

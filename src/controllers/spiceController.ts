@@ -102,7 +102,52 @@ router.post('/', async (req: Request, res: Response) => {
 
     // send response back
     return res.status(201).json();
-})
+});
+
+/**
+ * @swagger
+ * /api/v1/spices/{id}/products:
+ *   post:
+ *     tags:
+ *     - Spice
+ *     summary: Add a new product to a specific spice by ID
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         description: ID of the spice to add the product to
+ *         schema:
+ *           type: string
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               name:
+ *                 type: string
+ *               price:
+ *                 type: number
+ *               quantity:
+ *                 type: number
+ *     responses:
+ *       201:
+ *         description: Product added successfully
+ *       404:
+ *         description: Spice not found
+ */
+router.post('/:id/products', async (req: Request, res: Response) => {
+    const spice = await Spice.findById(req.params.id);
+
+    if (spice == null) {
+        return res.status(404).json({ err: 'Spice Not Found' });
+    }
+
+    spice.products.push(req.body);
+    await spice.save();
+    return res.status(201).json({ msg: 'Product Added' });
+});
 
 /**
  * @swagger
@@ -157,7 +202,7 @@ router.put('/:id', async (req: Request, res: Response) => {
     spice.set(req.body);
     await spice.save(req.body);
     return res.status(204).json({ msg: 'Spice Updated' });
-})
+});
 
 /**
  * @swagger
@@ -192,7 +237,7 @@ router.delete('/:id', async (req: Request, res: Response) => {
 
     await spice.deleteOne({ _id: req.params.id });
     return res.status(204).json({ msg: 'Spice Deleted' });
-})
+});
 
 
 
